@@ -1,0 +1,399 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden; 
+  background-color: #f8fafc; 
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s infinite ease-in-out;
+}
+
+:root {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color-scheme: light;
+  color: #1e293b;
+  background-color: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #0d9488;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: #0f766e;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+/* Glassmorphic utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 30px 0 rgba(15, 23, 42, 0.04);
+}
+
+.glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradients */
+.gradient-text-teal {
+  background: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #06b6d4 0%, #0d9488 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-emerald {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Healthcare-specific button styles */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 via-primary-500 to-health-500 text-white font-semibold rounded-xl shadow-button hover:shadow-glow-sm transform hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/90 text-slate-700 font-semibold rounded-xl border border-slate-200/90 hover:bg-primary-50/50 hover:text-primary-700 hover:border-primary-300 shadow-sm transform hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+}
+
+.btn-success {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-health-600 to-health-500 text-white font-semibold rounded-xl shadow-button hover:shadow-glow-sm transform hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-health-500 focus:ring-offset-2;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-primary-700 font-semibold rounded-xl border-2 border-primary-500 hover:bg-primary-500 hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+}
+
+/* Healthcare card styles */
+.card-medical {
+  @apply bg-white rounded-card shadow-card border border-slate-100 p-6 hover:shadow-card-hover hover:border-primary-200/80 transform hover:-translate-y-1 transition-all duration-300;
+}
+
+.card-health {
+  @apply bg-white rounded-card shadow-card border border-health-100 p-6 hover:shadow-card-hover hover:border-health-300 transform hover:-translate-y-1 transition-all duration-300;
+}
+
+/* Form input styles */
+.input-medical {
+  @apply w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-800 placeholder-slate-400 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 outline-none transition-all duration-200;
+}
+
+.input-health {
+  @apply w-full px-4 py-3 rounded-xl bg-white border border-health-200 text-slate-800 placeholder-slate-400 focus:border-health-500 focus:ring-4 focus:ring-health-100 outline-none transition-all duration-200;
+}
+
+/* Navigation styles */
+.nav-link {
+  @apply text-slate-600 hover:text-primary-700 font-medium transition-all duration-200 px-3.5 py-2 rounded-full hover:bg-slate-100/70 text-sm;
+}
+
+.nav-link-active {
+  @apply text-primary-800 bg-primary-100/70 font-semibold shadow-sm;
+}
+
+/* Container utilities */
+.container-medical {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.container-health {
+  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px; 
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05); 
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #00d4ff; 
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #00ffa3; 
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin; 
+  scrollbar-color: #00d4ff rgba(255, 255, 255, 0.05); 
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none; 
+  scrollbar-width: none; 
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.75rem;
+  }
+  
+  h3 {
+    font-size: 1.5rem;
+  }
+  
+  .btn-primary, .btn-secondary, .btn-success, .btn-outline {
+    @apply px-4 py-2 text-sm;
+  }
+  
+  .card-medical {
+    @apply p-4;
+  }
+  
+  .card-health {
+    @apply p-4;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  h3 {
+    font-size: 1.25rem;
+  }
+  
+  .container-medical, .container-health {
+    @apply px-4;
+  }
+  
+  .btn-primary, .btn-secondary, .btn-success, .btn-outline {
+    @apply px-3 py-2 text-xs;
+  }
+}
+
+/* Animation utilities */
+.fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+.slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Healthcare-specific gradients */
+.gradient-medical {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+}
+
+.gradient-health {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+.gradient-ayurveda {
+  background: linear-gradient(135deg, #00d4ff 0%, #00ffa3 100%);
+}
+
+/* Responsive grid utilities */
+.grid-responsive {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.grid-responsive-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+/* Responsive text utilities */
+.text-responsive-xl {
+  @apply text-xl sm:text-2xl lg:text-3xl;
+}
+
+.text-responsive-lg {
+  @apply text-lg sm:text-xl lg:text-2xl;
+}
+
+/* Responsive spacing */
+.section-padding {
+  @apply py-8 sm:py-12 lg:py-16;
+}
+
+/* Mobile menu improvements */
+.mobile-menu-overlay {
+  @apply fixed inset-0 bg-black/50 z-40 lg:hidden;
+}
+
+.mobile-menu-content {
+  @apply fixed top-0 right-0 h-full w-64 bg-white shadow-xl z-50 transform transition-transform duration-300 ease-in-out lg:hidden;
+}
+
+/* Touch-friendly targets for mobile */
+.touch-target {
+  @apply min-h-[44px] min-w-[44px];
+}
+
+/* Responsive images */
+.img-responsive {
+  @apply max-w-full h-auto;
+}
+
+/* Card hover effects for touch devices */
+@media (hover: none) {
+  .card-medical:hover, .card-health:hover {
+    @apply transform-none;
+  }
+}
+
+/* Modal responsiveness improvements */
+.modal-responsive {
+  @apply w-full max-w-3xl mx-4 sm:mx-6 md:mx-8 my-4 sm:my-8;
+}
+
+.modal-content-responsive {
+  @apply p-4 sm:p-6 md:p-8;
+}
+
+/* Responsive font sizes for better readability */
+.text-responsive-body {
+  @apply text-sm sm:text-base md:text-lg;
+}
+
+.text-responsive-heading {
+  @apply text-lg sm:text-xl md:text-2xl lg:text-3xl;
+}
+
+/* Responsive padding for containers */
+.container-responsive {
+  @apply px-4 sm:px-6 md:px-8 lg:px-12;
+}
+
+/* Improved modal backdrop for mobile */
+.modal-backdrop {
+  @apply fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto;
+}
+
+/* Responsive modal size */
+.modal-size-responsive {
+  @apply w-full max-w-2xl lg:max-w-3xl m-auto my-4 sm:my-8;
+}
+
+/* Responsive form elements */
+.form-responsive {
+  @apply w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded-lg;
+}
+
+/* Responsive button sizing */
+.button-responsive {
+  @apply px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base rounded-lg;
+}
+
+/* Ensure content fits within viewport on small screens */
+.viewport-safe {
+  @apply max-h-screen overflow-y-auto;
+}
+
+/* Prevent horizontal overflow on mobile */
+.no-overflow-mobile {
+  @apply overflow-x-hidden;
+}
+
+@media (max-width: 640px) {
+  .no-overflow-mobile {
+    overflow-x: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Scrollbar Styling ─────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ─── Shared Layout ─────────────────────────────────── */
+.container-medical {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}

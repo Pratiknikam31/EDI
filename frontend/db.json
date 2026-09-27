@@ -1,0 +1,495 @@
+{
+  "homePageCards": [
+    {
+      "id": "compass",
+      "title": "AI Health Compass",
+      "icon": "🧭",
+      "summary": "Get personalized health insights powered by AI.",
+      "features": [
+        "Disease Prediction",
+        "Diet Recommendations",
+        "Lifestyle Suggestions"
+      ],
+      "route": "/ai-health-compass"
+    },
+    {
+      "id": "ayurvedic",
+      "title": "Ayurvedic Insights",
+      "icon": "🌿",
+      "summary": "Discover ancient wisdom for modern well-being.",
+      "features": [
+        "Dosha Analysis",
+        "Herbal Remedies",
+        "Mind-Body Balance"
+      ],
+      "route": "/ayurvedic-insights"
+    },
+    {
+      "id": "fitness",
+      "title": "Fitness & Wellness Zone",
+      "icon": "🏋️",
+      "summary": "Track your progress and achieve your fitness goals.",
+      "features": [
+        "Workout Plans",
+        "Meditation Guides",
+        "Nutrition Tracking"
+      ],
+      "route": "/fitness-wellness"
+    },
+    {
+      "id": "knowledge",
+      "title": "Knowledge Hub",
+      "icon": "📚",
+      "summary": "Explore articles, videos, and guides on health and wellness.",
+      "features": [
+        "Latest Research",
+        "Expert Interviews",
+        "Community Forums"
+      ],
+      "route": "/knowledge-hub"
+    },
+    {
+      "id": "healthRisk",
+      "title": "AI Health Risk Assessment",
+      "icon": "🛡️",
+      "summary": "Evaluate your lifestyle habits and wellness risks with AI-driven insights.",
+      "features": [
+        "Deterministic Wellness Scoring",
+        "Category Breakdown",
+        "Personalized AI Recommendations"
+      ],
+      "route": "/health-risk-assessment"
+    }
+  ],
+  "aiHealthCompassDetails": {
+    "welcomeMessage": "Your AI Health Companion",
+    "initialRiskMeter": {
+      "level": "General Assessment",
+      "score": 50,
+      "description": "Your current health risk is assessed at a baseline. Ask AyuBot about a specific disease to see a dynamic risk assessment.",
+      "advice": [
+        "Maintain a balanced lifestyle.",
+        "Stay informed about your health.",
+        "Consult a professional for specific concerns."
+      ],
+      "icon": "❓"
+    },
+    "chatbotResponses": [
+      {
+        "keywords": [
+          "hello",
+          "hi",
+          "hey"
+        ],
+        "response": "Hello! I am AyuBot, your AI Health Companion. Ask me about a disease, and I can give you a mock risk assessment.",
+        "riskScore": 50,
+        "riskLevel": "General Assessment"
+      },
+      {
+        "keywords": [
+          "diabetes"
+        ],
+        "response": "Diabetes risk is complex. If you have family history or certain lifestyle factors, your risk can be higher. Always consult a doctor for diagnosis. Keep your blood sugar in check!",
+        "riskScore": 75,
+        "riskLevel": "Higher Risk",
+        "advice": [
+          "Monitor blood sugar regularly.",
+          "Maintain a healthy diet (low sugar, high fiber).",
+          "Regular exercise is crucial.",
+          "Consult an endocrinologist."
+        ]
+      },
+      {
+        "keywords": [
+          "heart disease",
+          "cardiac"
+        ],
+        "response": "Heart disease risk depends on factors like diet, exercise, smoking, and genetics. A healthy heart starts with a healthy lifestyle. Seek medical advice for any chest pain.",
+        "riskScore": 85,
+        "riskLevel": "Elevated Risk",
+        "advice": [
+          "Maintain healthy blood pressure and cholesterol.",
+          "Engage in cardio exercises.",
+          "Avoid smoking.",
+          "Regular check-ups with a cardiologist."
+        ]
+      },
+      {
+        "keywords": [
+          "flu",
+          "cold",
+          "sore throat"
+        ],
+        "response": "The common flu or cold usually presents as mild viral infections. Rest, hydration, and over-the-counter remedies often help. Consult a doctor if symptoms worsen.",
+        "riskScore": 20,
+        "riskLevel": "Low Risk",
+        "advice": [
+          "Get plenty of rest.",
+          "Stay hydrated.",
+          "Consider vitamin C and zinc.",
+          "Wash hands frequently."
+        ]
+      },
+      {
+        "keywords": [
+          "hypertension",
+          "blood pressure"
+        ],
+        "response": "Hypertension (high blood pressure) is a serious condition that can lead to heart disease. It's often symptomless, so regular checks are vital. Lifestyle changes can make a big difference.",
+        "riskScore": 68,
+        "riskLevel": "Moderate Risk",
+        "advice": [
+          "Reduce sodium intake.",
+          "Increase potassium-rich foods.",
+          "Regular physical activity.",
+          "Medication as prescribed by a doctor."
+        ]
+      },
+      {
+        "keywords": [
+          "cancer"
+        ],
+        "response": "Cancer is a broad term for diseases involving abnormal cell growth. Early detection is key. Maintain a healthy lifestyle and get regular screenings as recommended by your doctor.",
+        "riskScore": 92,
+        "riskLevel": "Critical Risk Factors",
+        "advice": [
+          "Regular screenings (mammograms, colonoscopies, etc.).",
+          "Avoid smoking and excessive alcohol.",
+          "Protect skin from sun.",
+          "Maintain a healthy weight."
+        ]
+      },
+      {
+        "keywords": [
+          "stress",
+          "anxiety",
+          "mental health"
+        ],
+        "response": "Mental health is as important as physical health. Chronic stress and anxiety can impact your well-being. Don't hesitate to seek support.",
+        "riskScore": 45,
+        "riskLevel": "Manageable Risk",
+        "advice": [
+          "Practice mindfulness and meditation.",
+          "Ensure adequate sleep.",
+          "Engage in hobbies and social activities.",
+          "Consider therapy or counseling."
+        ]
+      },
+      {
+        "keywords": [
+          "thank you",
+          "thanks"
+        ],
+        "response": "You're most welcome! I'm here to help. Is there anything else you'd like to discuss?",
+        "riskScore": 50,
+        "riskLevel": "General Assessment"
+      },
+      {
+        "keywords": [],
+        "response": "I'm not sure how to respond to that. Please ask about a specific disease like 'diabetes', 'flu', 'heart disease', or 'hypertension'.",
+        "riskScore": 50,
+        "riskLevel": "General Assessment"
+      }
+    ]
+  },
+  "users": [
+    {
+      "id": "177b",
+      "username": "kush_dutta",
+      "email": "kush@gmail.com",
+      "password": "12345678"
+    }
+  ],
+  
+  "doshaQuiz": {
+    "title": "Discover Your Ayurvedic Dosha",
+    "description": "Answer these questions based on your natural tendencies, not how you wish to be. Be honest for the most accurate result!",
+    "questions": [
+      {
+        "id": 1,
+        "text": "Which best describes your physical build?",
+        "options": [
+          { "text": "Slim, light, often underweight", "doshaImpact": { "vata": 3, "pitta": 0, "kapha": 0 } },
+          { "text": "Medium, athletic, well-proportioned", "doshaImpact": { "vata": 0, "pitta": 3, "kapha": 0 } },
+          { "text": "Sturdy, heavy, prone to weight gain", "doshaImpact": { "vata": 0, "pitta": 0, "kapha": 3 } }
+        ]
+      },
+      {
+        "id": 2,
+        "text": "How is your energy level generally?",
+        "options": [
+          { "text": "Bursts of energy, but tires easily", "doshaImpact": { "vata": 3, "pitta": 0, "kapha": 0 } },
+          { "text": "High, intense, and sustained", "doshaImpact": { "vata": 0, "pitta": 3, "kapha": 0 } },
+          { "text": "Consistent and steady, but can be sluggish", "doshaImpact": { "vata": 0, "pitta": 0, "kapha": 3 } }
+        ]
+      },
+      {
+        "id": 3,
+        "text": "What is your typical appetite like?",
+        "options": [
+          { "text": "Variable, sometimes strong, sometimes weak", "doshaImpact": { "vata": 3, "pitta": 0, "kapha": 0 } },
+          { "text": "Strong, intense, can get 'hangry' if hungry", "doshaImpact": { "vata": 0, "pitta": 3, "kapha": 0 } },
+          { "text": "Steady, consistent, rarely misses a meal", "doshaImpact": { "vata": 0, "pitta": 0, "kapha": 3 } }
+        ]
+      },
+      {
+        "id": 4,
+        "text": "How do you handle stress?",
+        "options": [
+          { "text": "Tend to worry, anxious, can't sit still", "doshaImpact": { "vata": 3, "pitta": 0, "kapha": 0 } },
+          { "text": "Get irritable, frustrated, intense", "doshaImpact": { "vata": 0, "pitta": 3, "kapha": 0 } },
+          { "text": "Withdraw, feel heavy, become complacent", "doshaImpact": { "vata": 0, "pitta": 0, "kapha": 3 } }
+        ]
+      },
+      {
+        "id": 5,
+        "text": "Describe your skin and hair:",
+        "options": [
+          { "text": "Dry, thin, cool, often rough hair", "doshaImpact": { "vata": 3, "pitta": 0, "kapha": 0 } },
+          { "text": "Oily, prone to acne, reddish, fine hair", "doshaImpact": { "vata": 0, "pitta": 3, "kapha": 0 } },
+          { "text": "Thick, oily, cool, abundant hair", "doshaImpact": { "vata": 0, "pitta": 0, "kapha": 3 } }
+        ]
+      },
+      {
+        "id": 6,
+        "text": "How is your sleep pattern?",
+        "options": [
+          { "text": "Light, broken, sometimes difficulty falling asleep", "doshaImpact": { "vata": 3, "pitta": 0, "kapha": 0 } },
+          { "text": "Sound, but can wake up due to heat or intense dreams", "doshaImpact": { "vata": 0, "pitta": 3, "kapha": 0 } },
+          { "text": "Deep, long, can be hard to wake up", "doshaImpact": { "vata": 0, "pitta": 0, "kapha": 3 } }
+        ]
+      },
+      {
+        "id": 7,
+        "text": "Which weather do you prefer?",
+        "options": [
+          { "text": "Warm, humid weather", "doshaImpact": { "vata": 3, "pitta": 0, "kapha": 0 } },
+          { "text": "Cool, dry weather", "doshaImpact": { "vata": 0, "pitta": 3, "kapha": 0 } },
+          { "text": "Hot, sunny weather", "doshaImpact": { "vata": 0, "pitta": 0, "kapha": 3 } }
+        ]
+      }
+    ],
+    "doshaResults": {
+      "Vata": {
+        "description": "Vata individuals are often creative, enthusiastic, and highly energetic. However, they can also be prone to anxiety, dryness, and irregular digestion. They tend to be thin, have dry skin, and light sleep.",
+        "balanceTips": [
+          "Maintain a regular routine.",
+          "Eat warm, cooked foods.",
+          "Stay hydrated.",
+          "Practice calming activities like meditation."
+        ],
+        "dominantColor": "ayuBlue"
+      },
+      "Pitta": {
+        "description": "Pitta individuals are typically intelligent, ambitious, and strong-willed, with a fiery nature. They may experience irritability, acidity, and inflammation. They tend to have a medium build, oily skin, and intense focus.",
+        "balanceTips": [
+          "Avoid excessive heat and spicy foods.",
+          "Practice cooling and relaxing activities.",
+          "Engage in moderate exercise.",
+          "Cultivate patience and compassion."
+        ],
+        "dominantColor": "ayuGreen"
+      },
+      "Kapha": {
+        "description": "Kapha individuals are generally calm, stable, and nurturing, with good stamina. However, they can also be prone to lethargy, weight gain, and congestion. They tend to have a sturdy build, smooth skin, and deep sleep.",
+        "balanceTips": [
+          "Stay active and avoid stagnation.",
+          "Eat light, warm, and spicy foods.",
+          "Wake up early.",
+          "Seek stimulating and new experiences."
+        ],
+        "dominantColor": "yellow-500"
+      },
+      "Dual-Dosha": {
+        "description": "You show a significant balance or strong presence of two doshas. This often results in a blend of characteristics from both. Understanding both dominant doshas will help you in your journey.",
+        "balanceTips": [
+          "Focus on balancing the most aggravated dosha first.",
+          "Observe how your body and mind respond to different foods and activities.",
+          "Seek personalized Ayurvedic consultation.",
+          "Maintain variety in your routine to cater to both doshas."
+        ],
+        "dominantColor": "purple-500"
+      },
+      "Tri-Dosha": {
+        "description": "You exhibit a balanced presence of all three doshas, known as 'Sama Dosha'. This is considered the ideal state in Ayurveda, indicating great inherent balance. You are likely adaptable and resilient.",
+        "balanceTips": [
+          "Continue to live a balanced lifestyle.",
+          "Listen closely to your body's subtle cues.",
+          "Maintain variety in diet and exercise.",
+          "Regularly review your practices for seasonal changes."
+        ],
+        "dominantColor": "gray-500"
+      }
+    }
+  },
+  "ayurvedicInsightsDetails": {
+    "welcomeMessage": "Unlock Ancient Wisdom for Modern Living",
+    "doshaQuizLink": "/ayurveda/dosha-quiz",
+    "mainInsights": [
+      {
+        "id": "dosh_001",
+        "title": "Your Primary Dosha: Vata",
+        "icon": "🌬️",
+        "summary": "Creative, energetic, and thin. Prone to anxiety when imbalanced.",
+        "description": "Vata individuals are typically creative, energetic, and thin. They tend to have dry skin, cold hands/feet, and irregular digestion. When out of balance, Vata can lead to anxiety, insomnia, and constipation."
+      },
+      {
+        "id": "rem_001",
+        "title": "Vata Balancing Remedies",
+        "icon": "🧘",
+        "summary": "Focus on warmth, grounding, and regularity.",
+        "items": [
+          "Favor warm, moist, and oily foods.",
+          "Establish a consistent daily routine.",
+          "Practice gentle, grounding exercises like yoga."
+        ]
+      },
+      {
+        "id": "diet_v",
+        "title": "Vata-Friendly Diet",
+        "icon": "🍲",
+        "summary": "Nutritional guidelines to harmonize Vata.",
+        "items": [
+          "Warm, cooked meals (soups, stews).",
+          "Root vegetables, healthy fats (ghee, avocado).",
+          "Sweet, sour, and salty tastes.",
+          "Avoid cold, dry, and raw foods."
+        ]
+      }
+    ]
+  },
+  "fitnessWellnessDetails": {
+    "welcomeMessage": "Your Journey to a Fitter, Healthier You",
+    "overview": {
+      "currentWeight": "70 kg",
+      "targetWeight": "65 kg",
+      "stepsToday": "8,500 / 10,000",
+      "caloriesBurned": "450 kcal",
+      "activeMinutes": "60 min"
+    },
+    "programs": [
+      {
+        "id": "prog_001",
+        "name": "Beginner Yoga Flow",
+        "icon": "🧘‍♀️",
+        "duration": "4 weeks",
+        "difficulty": "Easy",
+        "summary": "A gentle introduction to yoga, focusing on flexibility and mindfulness."
+      },
+      {
+        "id": "prog_002",
+        "name": "HIIT for Fat Loss",
+        "icon": "🏃‍♀️",
+        "duration": "6 weeks",
+        "difficulty": "Medium",
+        "summary": "High-intensity interval training to boost metabolism and burn fat."
+      }
+    ]
+  },
+  "knowledgeHubDetails": {
+    "welcomeMessage": "Expand Your Health Knowledge"
+  },
+  "healthcareNews": [
+    {
+      "id": "news1",
+      "title": "Ayurvedic Principles for Modern Stress Management",
+      "category": "Ayurveda",
+      "icon": "🧘",
+      "date": "2023-10-26",
+      "summary": "Discover how ancient Ayurvedic practices like Yoga, meditation, and specific herbs can effectively combat chronic stress in today's fast-paced world.",
+      "content": "Stress is one of the leading health challenges of modern times. Ayurveda, the ancient Indian system of medicine, offers time-tested practices to manage stress naturally. According to Ayurvedic principles, stress primarily disturbs the Vata dosha, leading to anxiety, restlessness, and insomnia. Specific yoga postures (asanas) like Child's Pose, Corpse Pose, and Forward Bends activate the parasympathetic nervous system, promoting relaxation. Pranayama techniques, particularly Nadi Shodhana (alternate nostril breathing), balance the nervous system and calm the mind. Herbal remedies like Ashwagandha and Brahmi are traditionally used to reduce stress and anxiety. Consistency in daily meditation for 15-20 minutes has shown significant improvements in cortisol levels and overall well-being. Incorporating these practices into daily routines can help combat modern stress sustainably."
+    },
+    {
+      "id": "news2",
+      "title": "The Rise of Telemedicine in Rural India: A Game Changer",
+      "category": "Technology",
+      "icon": "🏥",
+      "date": "2023-10-25",
+      "summary": "Telemedicine is bridging healthcare gaps in remote Indian villages, providing access to specialist consultations and essential medical advice through digital platforms.",
+      "content": "Rural India faces significant healthcare challenges due to the scarcity of medical professionals and inadequate infrastructure. Telemedicine has emerged as a revolutionary solution, leveraging digital technology to deliver healthcare services to remote areas. Through video consultations, patients in villages can now access expert medical advice from specialized doctors in urban centers without traveling long distances or incurring high costs. This technology is particularly beneficial for managing chronic diseases like diabetes, hypertension, and asthma where regular monitoring is essential. Mobile health apps and simplified digital platforms enable even those with limited internet connectivity to receive basic healthcare guidance. Additionally, telemedicine reduces the burden on primary health centers and allows doctors to provide quality care efficiently. The integration of telemedicine with traditional Ayurvedic and Allopathic systems has improved health outcomes in rural communities."
+    },
+    {
+      "id": "news3",
+      "title": "Importance of Micronutrients in Indian Diets",
+      "category": "Nutrition",
+      "icon": "🥕",
+      "date": "2023-10-24",
+      "summary": "A look into the vital role of vitamins and minerals, often deficient in traditional Indian meals, and strategies to ensure adequate intake for overall health.",
+      "content": "While traditional Indian diets are rich in macronutrients like carbohydrates and proteins, micronutrient deficiencies remain widespread. Iron deficiency anemia, particularly among women and children, is a major public health concern in India. Vitamin B12 deficiency is common in vegetarian populations due to limited dietary sources. Iodine deficiency, despite salt iodization programs, affects many regions. Vitamin D deficiency is prevalent due to limited sun exposure and dietary sources. To address these gaps, incorporating nutrient-dense foods is essential: iron-rich foods like spinach, legumes, and fortified cereals; B12-rich dairy products and fortified plant-based alternatives; iodized salt and seafood for iodine; and increased sun exposure along with fortified milk for Vitamin D. Seasonal vegetables like beetroot, carrots, and leafy greens should be included regularly. Consulting with healthcare providers for periodic micronutrient testing can help identify and address deficiencies early."
+    },
+    {
+      "id": "news4",
+      "title": "Yoga for Heart Health: Asanas to Strengthen Your Cardiovascular System",
+      "category": "Yoga & Fitness",
+      "icon": "❤️",
+      "date": "2023-10-23",
+      "summary": "Specific yoga postures and breathing exercises proven to improve circulation, lower blood pressure, and enhance overall heart function.",
+      "content": "Cardiovascular diseases remain the leading cause of mortality globally. Yoga offers a natural, evidence-based approach to heart health. Regular practice improves blood circulation, reduces blood pressure, and strengthens the heart muscle. Key asanas for cardiovascular health include Tadasana (Mountain Pose), which improves posture and blood flow; Virabhadrasana (Warrior Pose), which increases heart rate moderately; and Trikonasana (Triangle Pose), which expands the chest and improves oxygen intake. Pranayama techniques like Ujjayi breathing lower heart rate variability and promote relaxation. Studies show that 12 weeks of consistent yoga practice reduces systolic and diastolic blood pressure by up to 11 mmHg. Incorporating yoga into a comprehensive heart health regimen—alongside a balanced diet, regular aerobic exercise, and stress management—significantly reduces the risk of heart disease. Beginners should start with gentle practices under expert guidance and gradually progress to more challenging poses."
+    },
+    {
+      "id": "news5",
+      "title": "Understanding Gut Health: The Second Brain Connection",
+      "category": "Wellness",
+      "icon": "🧠",
+      "date": "2023-10-22",
+      "summary": "Exploring the intricate link between gut health and mental well-being, and how a balanced microbiome impacts mood and cognition.",
+      "content": "The gut-brain axis represents a fascinating bidirectional communication system between the gastrointestinal system and the central nervous system. The gut microbiome produces neurotransmitters like serotonin and dopamine, which directly influence mood, anxiety, and cognitive function. An imbalanced microbiome (dysbiosis) has been linked to depression, anxiety, and neurodegenerative disorders. Factors that support gut health include consuming probiotic-rich foods like yogurt, fermented vegetables, and tempeh; consuming prebiotic foods like garlic, onions, and whole grains to feed beneficial bacteria; maintaining adequate fiber intake; reducing processed foods and excessive sugar; staying hydrated; and managing stress through meditation and yoga. Traditional Ayurvedic practices emphasize digestive fire (agni) as central to overall health. A healthy microbiome improves nutrient absorption, enhances immune function, and regulates inflammation. Maintaining gut health is therefore essential for physical, mental, and emotional well-being."
+    },
+    {
+      "id": "news6",
+      "title": "Traditional Indian Herbs for Diabetes Management",
+      "category": "Herbal Medicine",
+      "icon": "🌿",
+      "date": "2023-10-21",
+      "summary": "An overview of indigenous herbs like Fenugreek, Bitter Gourd, and Neem that have been traditionally used to help manage blood sugar levels.",
+      "content": "Diabetes affects over 77 million people in India. Traditional Ayurvedic herbs offer complementary approaches to diabetes management. Fenugreek (Methi) seeds contain compounds that slow glucose absorption and improve insulin sensitivity. Bitter Gourd (Karela) contains charantin, which mimics insulin and helps regulate blood sugar levels. Neem leaves have demonstrated hypoglycemic properties and improve pancreatic function. Cinnamon (Dalchini) enhances insulin sensitivity and reduces fasting blood sugar levels. Turmeric (Haldi) contains curcumin, which reduces inflammation and improves glucose metabolism. These herbs work best when combined with lifestyle modifications: regular physical activity, balanced diet rich in fiber and low in refined carbohydrates, adequate sleep, and stress management. While these herbs are traditionally used, diabetic patients should consult healthcare providers before adding supplements to their regimen, especially when taking medications, to avoid potential interactions and ensure safe treatment outcomes."
+    }
+  ],
+  "indianHealthRecipes": [
+    {
+      "id": "recipe1",
+      "title": "Turmeric Milk (Haldi Doodh) for Immunity",
+      "category": "Immunity Booster",
+      "icon": "🥛",
+      "summary": "A golden elixir known for its anti-inflammatory and antioxidant properties, perfect for boosting immunity and soothing a sore throat.",
+      "ingredients": ["1 cup milk (dairy or plant-based)", "1/2 tsp turmeric powder", "Pinch of black pepper (enhances turmeric absorption)", "1/2 tsp honey or jaggery (optional)", "Small piece of ginger, grated (optional)"],
+      "instructions": ["Heat milk in a saucepan. Add turmeric powder and black pepper. Stir well.", "If using, add grated ginger.", "Bring to a gentle simmer for 2-3 minutes, stirring occasionally.", "Remove from heat, strain if using ginger, and let it cool slightly.", "Stir in honey or jaggery if desired.", "Serve warm, preferably before bedtime."]
+    },
+    {
+      "id": "recipe2",
+      "title": "Moong Dal Soup for Digestion",
+      "category": "Light & Digestive",
+      "icon": "🍲",
+      "summary": "A light and nutritious soup made from split yellow lentils, excellent for easy digestion and providing essential proteins and fiber.",
+      "ingredients": ["1/2 cup yellow moong dal, washed", "3 cups water", "1/4 tsp turmeric powder", "1/2 tsp ginger, grated", "1/2 tsp cumin seeds", "1/4 tsp asafoetida (hing)", "1 tbsp ghee or oil", "Salt to taste", "Fresh coriander for garnish"],
+      "instructions": ["Pressure cook moong dal with water, turmeric, and a pinch of salt until soft (2-3 whistles). Mash lightly.", "In a separate pan, heat ghee/oil. Add cumin seeds and let them splutter.", "Add asafoetida and grated ginger. Sauté for a minute.", "Pour the tempering into the cooked dal. Mix well.", "Adjust consistency with hot water if needed. Bring to a simmer.", "Garnish with fresh coriander and serve hot."]
+    },
+    {
+      "id": "recipe3",
+      "title": "Cucumber Raita for Cooling & Probiotics",
+      "category": "Cooling & Probiotic",
+      "icon": "🥣",
+      "summary": "A refreshing yogurt-based side dish that aids digestion, provides probiotics, and helps cool the body, especially during warm weather.",
+      "ingredients": ["1 cup fresh plain yogurt (dahi)", "1/2 cup cucumber, grated or finely chopped", "1/4 tsp roasted cumin powder", "Pinch of black salt (kala namak)", "Fresh mint or coriander leaves, chopped (optional)"],
+      "instructions": ["Whisk yogurt until smooth in a bowl.", "Add grated cucumber, roasted cumin powder, and black salt.", "Mix everything gently.", "Garnish with fresh mint or coriander leaves.", "Chill for at least 30 minutes before serving."]
+    },
+    {
+      "id": "recipe4",
+      "title": "Ginger-Garlic Kadha (Herbal Concoction)",
+      "category": "Cold & Cough Relief",
+      "icon": "🍵",
+      "summary": "A potent Ayurvedic herbal drink known for its benefits in relieving cold, cough, and sore throat, packed with anti-inflammatory properties.",
+      "ingredients": ["2 cups water", "1-inch ginger, crushed", "2-3 garlic cloves, crushed", "4-5 black peppercorns, crushed", "2-3 cloves", "1/2 tsp turmeric powder", "Honey to taste (optional)"],
+      "instructions": ["In a saucepan, combine water, crushed ginger, garlic, peppercorns, cloves, and turmeric powder.", "Bring the mixture to a boil, then reduce heat and simmer until the liquid reduces to half (about 10-15 minutes).", "Strain the kadha into a mug.", "Let it cool slightly, then stir in honey if desired.", "Drink warm."]
+    },
+    {
+      "id": "recipe5",
+      "title": "Masoor Dal (Red Lentil) for Protein",
+      "category": "High Protein",
+      "icon": "🍚",
+      "summary": "A quick-cooking, protein-rich red lentil preparation that is a staple in Indian cuisine, perfect for a nutritious and wholesome meal.",
+      "ingredients": ["1 cup masoor dal, washed", "3 cups water", "1/2 tsp turmeric powder", "1 tomato, chopped", "1 onion, finely chopped", "1 tbsp ginger-garlic paste", "1/2 tsp cumin seeds", "2 dried red chilies (optional)", "1 tbsp ghee/oil", "Salt to taste", "Fresh coriander for garnish"],
+      "instructions": ["Cook masoor dal with water, turmeric, and salt until soft.", "In a pan, heat ghee/oil. Add cumin seeds and red chilies.", "Add chopped onion and sauté until golden. Add ginger-garlic paste and sauté for 1 minute.", "Add chopped tomato and cook until soft.", "Pour the cooked dal into the pan, mix well, and simmer for 5 minutes.", "Garnish with fresh coriander and serve hot with rice or roti."]
+    }
+  ]
+}
