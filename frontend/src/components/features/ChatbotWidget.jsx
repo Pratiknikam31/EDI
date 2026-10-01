@@ -88,9 +88,14 @@ function Chatbot3DScene({ hovered }) {
 
 // Chat Interface Component
 function ChatInterface({ onClose }) {
+  const INITIAL_GREETING = "👋 Namaste! I'm AyuBot, your Ayurvedic health companion. Ask me about wellness, doshas, or home remedies!";
+
   const [messages, setMessages] = useState([
-    { sender: 'bot', text: "👋 Namaste! I'm AyuBot, your Ayurvedic health companion. Ask me about wellness, doshas, or home remedies!" }
+    { sender: 'bot', text: INITIAL_GREETING }
   ]);
+  // Separate chat history in Gemini format — maintained independently of display messages
+  // so context is always accurate regardless of React's async state updates.
+  const [chatHistory, setChatHistory] = useState([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
@@ -107,6 +112,8 @@ function ChatInterface({ onClose }) {
     setMessages([
       { sender: 'bot', text: "👋 Namaste! Chat reset. How can I assist you with your health and wellness today?" }
     ]);
+    // Reset history on new chat so the bot forgets the old context
+    setChatHistory([]);
   };
 
   const handleSendMessage = async (e) => {
@@ -121,22 +128,14 @@ function ChatInterface({ onClose }) {
     try {
       const token = localStorage.getItem('ayu_token');
 
-      // Prepare previous conversation history for contextual AI replies (excluding initial greeting)
-      const history = messages
-        .slice(1)
-        .slice(-10)
-        .map((m) => ({
-          role: m.sender === 'user' ? 'user' : 'model',
-          parts: [{ text: m.text }],
-        }));
-      
+      // Use the dedicated chatHistory state (always up-to-date with previous turns)
       const response = await fetch(`/api/chatbot/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           ...(token && { 'Authorization': `Bearer ${token}` }),
         },
-        body: JSON.stringify({ message: userText, history }),
+        body: JSON.stringify({ message: userText, history: chatHistory }),
         signal: AbortSignal.timeout(30000), // 30 second timeout
       });
 
@@ -145,6 +144,12 @@ function ChatInterface({ onClose }) {
       // Always show the reply, whether it's from AI or fallback
       if (data.reply) {
         setMessages(prev => [...prev, { sender: 'bot', text: data.reply }]);
+        // Append this exchange to chatHistory so future messages have full context
+        setChatHistory(prev => [
+          ...prev,
+          { role: 'user', parts: [{ text: userText }] },
+          { role: 'model', parts: [{ text: data.reply }] },
+        ]);
       } else {
         setMessages(prev => [...prev, {
           sender: 'bot',
