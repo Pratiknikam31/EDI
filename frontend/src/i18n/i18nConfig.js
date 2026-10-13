@@ -17,16 +17,30 @@ export const availableLanguages = [
 ];
 
 export const getTranslation = (language, key) => {
-  const keys = key.split('.');
-  let value = translations[language];
-  
-  for (const k of keys) {
-    if (value && typeof value === 'object') {
-      value = value[k];
-    } else {
-      return key; // Return key if translation not found
+  if (!key || typeof key !== 'string') return '';
+
+  const resolve = (langObj, kStr) => {
+    if (!langObj) return null;
+    const keys = kStr.split('.');
+    let val = langObj;
+    for (const k of keys) {
+      if (val && typeof val === 'object' && k in val) {
+        val = val[k];
+      } else {
+        return null;
+      }
     }
-  }
-  
-  return value || key;
+    return val;
+  };
+
+  // 1. Try current language
+  const primary = resolve(translations[language], key);
+  if (primary !== null && primary !== undefined) return primary;
+
+  // 2. Fallback to English
+  const fallback = resolve(translations['en'], key);
+  if (fallback !== null && fallback !== undefined) return fallback;
+
+  // 3. Fallback to key itself
+  return key;
 };

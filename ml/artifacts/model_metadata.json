@@ -1,0 +1,217 @@
+{
+  "model_name": "Logistic Regression (L2, Balanced)",
+  "algorithm": "Logistic Regression with L2 Regularization & Balanced Class Weights",
+  "train_samples": 800,
+  "test_samples": 200,
+  "num_classes": 21,
+  "classes": [
+    "Acid Reflux / Heartburn",
+    "Acne (Mild)",
+    "Allergic Rhinitis",
+    "Back Discomfort (Mild)",
+    "Bloating",
+    "Common Cold",
+    "Constipation",
+    "Cough (Dry)",
+    "Dry Skin",
+    "Fatigue (Mild)",
+    "Hypertension (Educational Supportive)",
+    "Indigestion",
+    "Insufficient Information",
+    "Mild Headache",
+    "Mild Joint Pain",
+    "Muscle Soreness",
+    "Obesity (Supportive Context)",
+    "Sleep Difficulty",
+    "Sore Throat (Mild)",
+    "Stress (Mild)",
+    "Type 2 Diabetes (Educational Supportive)"
+  ],
+  "features": [
+    "symptom_text",
+    "age_group",
+    "condition_type",
+    "severity"
+  ],
+  "evaluations": {
+    "Logistic Regression (L2, Balanced)": {
+      "cv_mean_accuracy": 1.0,
+      "cv_std_accuracy": 0.0,
+      "test_accuracy": 1.0,
+      "weighted_precision": 1.0,
+      "weighted_recall": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "Random Forest (Balanced, n=120)": {
+      "cv_mean_accuracy": 1.0,
+      "cv_std_accuracy": 0.0,
+      "test_accuracy": 1.0,
+      "weighted_precision": 1.0,
+      "weighted_recall": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "Extra Trees (n=120)": {
+      "cv_mean_accuracy": 1.0,
+      "cv_std_accuracy": 0.0,
+      "test_accuracy": 1.0,
+      "weighted_precision": 1.0,
+      "weighted_recall": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1": 1.0
+    },
+    "Multinomial Naive Bayes": {
+      "cv_mean_accuracy": 1.0,
+      "cv_std_accuracy": 0.0,
+      "test_accuracy": 1.0,
+      "weighted_precision": 1.0,
+      "weighted_recall": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1": 1.0
+    }
+  },
+  "final_test_accuracy": 1.0,
+  "final_test_weighted_f1": 1.0,
+  "classification_report_summary": {
+    "Acid Reflux / Heartburn": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "Acne (Mild)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "Allergic Rhinitis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "Back Discomfort (Mild)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "Bloating": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "Common Cold": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "Constipation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11.0
+    },
+    "Cough (Dry)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "Dry Skin": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11.0
+    },
+    "Fatigue (Mild)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "Hypertension (Educational Supportive)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "Indigestion": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "Insufficient Information": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "Mild Headache": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "Mild Joint Pain": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "Muscle Soreness": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "Obesity (Supportive Context)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "Sleep Difficulty": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "Sore Throat (Mild)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "Stress (Mild)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "Type 2 Diabetes (Educational Supportive)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 200.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 200.0
+    }
+  }
+}

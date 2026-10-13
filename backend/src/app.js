@@ -4,6 +4,7 @@ const authRoutes = require('./routes/authRoutes');
 const chatbotRoutes = require('./routes/geminiRoutes');
 const healthRiskRoutes = require('./routes/healthRiskRoutes');
 const wellnessRoutes = require('./routes/wellnessRoutes');
+const healthInsightsRoutes = require('./routes/healthInsightsRoutes');
 const { errorHandler, notFound } = require('./middleware/errorMiddleware');
 
 const app = express();
@@ -38,6 +39,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/health-risk-assessment', healthRiskRoutes);
 app.use('/api/wellness', wellnessRoutes);
+app.use('/api/health-insights', healthInsightsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -1,29 +1,85 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { defaultLanguage, availableLanguages, getTranslation } from '../i18n/i18nConfig';
 
 const LanguageContext = createContext();
 
+// Helper to trigger full-DOM translation across the whole project via Google Translate engine
+const syncDOMTranslation = (targetLang) => {
+  if (typeof window === 'undefined') return;
+
+  const domain = window.location.hostname;
+  
+  if (targetLang === 'en') {
+    // Clear cookies for English
+    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${domain};`;
+    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${domain};`;
+    document.cookie = 'googtrans=/en/en; path=/;';
+    document.cookie = `googtrans=/en/en; path=/; domain=${domain};`;
+    document.cookie = `googtrans=/en/en; path=/; domain=.${domain};`;
+  } else {
+    const val = `/en/${targetLang}`;
+    document.cookie = `googtrans=${val}; path=/;`;
+    document.cookie = `googtrans=${val}; path=/; domain=${domain};`;
+    document.cookie = `googtrans=${val}; path=/; domain=.${domain};`;
+  }
+
+  const triggerCombo = () => {
+    const select = document.querySelector('.goog-te-combo');
+    if (select) {
+      if (select.value !== targetLang) {
+        select.value = targetLang;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      return true;
+    }
+    return false;
+  };
+
+  if (!triggerCombo()) {
+    let attempts = 0;
+    const interval = setInterval(() => {
+      attempts++;
+      if (triggerCombo() || attempts > 25) {
+        clearInterval(interval);
+      }
+    }, 200);
+  }
+};
+
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = useState(() => {
-    // Load from localStorage or use default
-    const savedLanguage = localStorage.getItem('ayu_language');
-    return savedLanguage || defaultLanguage;
+    const saved = localStorage.getItem('ayu_language');
+    return saved || defaultLanguage;
   });
 
+  // Apply on mount if non-English
   useEffect(() => {
-    // Save to localStorage whenever language changes
-    localStorage.setItem('ayu_language', language);
-  }, [language]);
+    const saved = localStorage.getItem('ayu_language');
+    if (saved && saved !== 'en') {
+      syncDOMTranslation(saved);
+    }
+  }, []);
 
   const changeLanguage = (newLanguage) => {
     if (availableLanguages.some(lang => lang.code === newLanguage)) {
+      const prev = language;
       setLanguage(newLanguage);
+      localStorage.setItem('ayu_language', newLanguage);
+      syncDOMTranslation(newLanguage);
+
+      // When returning to English from Hindi/Marathi, reload guarantees a clean original English DOM
+      if (newLanguage === 'en' && prev !== 'en') {
+        setTimeout(() => {
+          window.location.reload();
+        }, 150);
+      }
     }
   };
 
-  const t = (key) => {
+  const t = useCallback((key) => {
     return getTranslation(language, key);
-  };
+  }, [language]);
 
   const value = {
     language,

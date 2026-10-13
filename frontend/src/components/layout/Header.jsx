@@ -255,6 +255,31 @@ export const Header = ({ logoSrc, navItems, logoHeight = 'h-10' }) => {
                 );
               })}
               
+              {/* Mobile Language Switcher */}
+              <li className="border-t border-slate-100 pt-3 mt-2 px-2">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2 px-1">
+                  🌐 Language / भाषा
+                </span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {availableLanguages.map((lang) => (
+                    <button
+                      key={lang.code}
+                      onClick={() => {
+                        changeLanguage(lang.code);
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className={`py-2 px-2.5 rounded-xl text-xs font-bold transition text-center ${
+                        language === lang.code
+                          ? 'bg-teal-700 text-white shadow-xs'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      }`}
+                    >
+                      {lang.nativeName}
+                    </button>
+                  ))}
+                </div>
+              </li>
+
               {/* Mobile Profile Section */}
               <li className="border-t border-slate-100 pt-4 mt-2">
                 {isAuthenticated ? (

@@ -16,6 +16,7 @@ import WellnessHubPage from './pages/WellnessHubPage';
 import FoodNutritionAnalyzerPage from './pages/FoodNutritionAnalyzerPage';
 import PersonalizedWellnessPlanPage from './pages/PersonalizedWellnessPlanPage';
 import AIHealthReportPage from './pages/AIHealthReportPage';
+import HealthInsightsPage from './pages/HealthInsightsPage';
 
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
@@ -77,6 +78,12 @@ const AppContent = () => {
       <Route path="/health-risk-assessment/result" element={
         <ProtectedRoute>
           <HealthRiskResultPage />
+        </ProtectedRoute>
+      } />
+
+      <Route path="/health-insights" element={
+        <ProtectedRoute>
+          <HealthInsightsPage />
         </ProtectedRoute>
       } />
 
